@@ -48,6 +48,11 @@ if [ -n "${CF_ACCESS_CLIENT_ID:-}" ] && [ -n "${CF_ACCESS_CLIENT_SECRET:-}" ]; t
   export ANTHROPIC_CUSTOM_HEADERS="$(printf 'CF-Access-Client-Id: %s\nCF-Access-Client-Secret: %s' "$CF_ACCESS_CLIENT_ID" "$CF_ACCESS_CLIENT_SECRET")"
 fi
 
+# Prefer native Claude Code installation in ~/.local/bin when present
+if [ -d "${HOME}/.local/bin" ]; then
+  export PATH="${HOME}/.local/bin:${PATH}"
+fi
+
 EXTRA_FLAGS=()
 CLAUDE_HELP="$(claude --help 2>&1 || true)"
 if echo "$CLAUDE_HELP" | grep -q -- "--bare"; then
