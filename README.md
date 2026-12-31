@@ -2,6 +2,10 @@
 
 Run **DeepSeek-V4.1-Flash-1214 (763B MoE + Engram, `IQ2_XXS-Engram-Q3_K` GGUF)** on **Google Colab A100 High-RAM**, expose it privately over a **Cloudflare Named Tunnel**, and use it as a live backend for **Claude Code** on your local machine.
 
+![Claude Code running against DeepSeek-V4.1-Flash-1214 on Google Colab A100](assets/demo.gif)
+
+*Sped-up live session (26× during the 47.5s Colab A100 inference). Full 30 fps MP4: [`assets/demo.mp4`](assets/demo.mp4).*
+
 ## Architecture
 
 ```text
